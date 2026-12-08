@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Infinite marquee — motion-recipes</title>
+  <style>
+    :root { --ink:#0f1222; --paper:#f6f4ef; --line:#d9d6cc; --accent:#3a4da8; }
+    body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--paper); }
+    main { max-width: 980px; margin:0 auto; padding: 14vh 24px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing:-.03em; line-height:1.05; margin:0 0 .5rem; }
+    p { color:#5b6070; max-width:56ch; }
+    .back { position:fixed; top:14px; left:14px; z-index:5; font-size:.8rem; background:#fff; border:1px solid var(--line); border-radius:99px; padding:.35rem .8rem; text-decoration:none; color:var(--accent); }
+    .gap { height: 8vh; }
+    .pill { display:flex; align-items:center; height:3.5rem; padding:0 1.25rem; border:1px solid var(--line); background:#fff; border-radius:99px; font-weight:500; white-space:nowrap; }
+    code { background:#fff; border:1px solid var(--line); border-radius:6px; padding:.1rem .4rem; font-size:.85em; }
+  </style>
+  <link rel="stylesheet" href="./bundle.css" />
+</head>
+<body>
+  <a class="back" href="../../">← All recipes</a>
+  <main>
+    <h1>Endless, and still accessible.</h1>
+    <p>The list is rendered twice so the loop is seamless. The second copy is <code>aria-hidden</code>, so a screen reader hears each item once. Hover or focus to pause. Toggle <em>reduce motion</em> in your OS to see it stand still and wrap.</p>
+    <div class="gap"></div>
+
+    <div class="marquee" aria-label="Tools">
+      <div class="marquee__track">
+        <ul class="marquee__row">
+          <li class="pill">Figma</li><li class="pill">Next.js</li><li class="pill">GSAP</li><li class="pill">Tailwind</li><li class="pill">TypeScript</li><li class="pill">Vercel</li><li class="pill">Claude Code</li>
+        </ul>
+        <ul class="marquee__row" aria-hidden="true">
+          <li class="pill">Figma</li><li class="pill">Next.js</li><li class="pill">GSAP</li><li class="pill">Tailwind</li><li class="pill">TypeScript</li><li class="pill">Vercel</li><li class="pill">Claude Code</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gap"></div>
+    <div class="marquee marquee--rtl" style="--marquee-duration: 30s" aria-label="Reverse direction, faster">
+      <div class="marquee__track">
+        <ul class="marquee__row">
+          <li class="pill">Design systems</li><li class="pill">Prototyping</li><li class="pill">Research</li><li class="pill">Accessibility</li><li class="pill">Motion</li>
+        </ul>
+        <ul class="marquee__row" aria-hidden="true">
+          <li class="pill">Design systems</li><li class="pill">Prototyping</li><li class="pill">Research</li><li class="pill">Accessibility</li><li class="pill">Motion</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "title": "No-flash intro gate",
+  "summary": "Decide whether an intro plays before first paint, store the decision on window (not <html>), and guarantee a way out with a CSS failsafe. Works with any framework.",
+  "category": "page-load",
+  "tags": ["intro", "page-load", "ssr", "react", "failsafe", "reduced-motion"],
+  "tech": ["Inline script", "CSS", "Web Animations API"],
+  "reducedMotion": "The gate chooses 'skip', the overlay is never shown, and a CSS rule keeps it hidden even if rendered visible.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "medium",
+  "status": "stable"
+}

@@ -1,0 +1,217 @@
+/* ==========================================================================
+   stats-reveal.css
+   Everything is scoped under .sr-root. Re-theme by overriding the --sr-* vars
+   on .sr-root (or inside your own stylesheet) — no other edits needed.
+   ========================================================================== */
+
+/* ---- Theme. Re-theme by overriding these on :root or .sr-root.
+   Verified with `node check-contrast.mjs` (WCAG 2.2 AA). If you change ANY of
+   these, re-run the checker with your values before shipping. ---- */
+:root {
+  --sr-bg: #0a0f24; /* page behind the arch */
+  --sr-arch-a: #1b2766; /* arch gradient top */
+  --sr-arch-b: #3a4da8; /* arch gradient bottom (lightest stop that still passes AA for light text) */
+  --sr-on: #f4f6ff; /* text on dark */
+  --sr-accent: #a9b8f0; /* dots and lines only */
+}
+
+.sr-root {
+  --sr-ink: var(--sr-on);
+  --sr-muted: rgba(244, 246, 255, 0.8);
+  --sr-line: rgba(169, 184, 240, 0.55);
+  --sr-font-display: var(--font-display, system-ui), "Segoe UI", sans-serif;
+  --sr-font-body: var(--font-sans, system-ui, sans-serif);
+  --sr-font-mono: var(--font-mono, ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace);
+
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  background: var(--sr-bg);
+  color: var(--sr-ink);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sr-stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- Giant outlined word behind everything ---- */
+.sr-ghost {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--sr-font-display);
+  font-weight: 600;
+  font-size: clamp(9rem, 32vw, 30rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(169, 184, 240, 0.09);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---- Connector lines (desktop only; JS fills the geometry) ---- */
+.sr-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.sr-lines path {
+  fill: none;
+  stroke: var(--sr-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.sr-lines circle {
+  fill: var(--sr-accent);
+  r: 3.5px;
+}
+
+/* ---- The arch (full-bleed "curtain" until JS clips it) ---- */
+.sr-arch {
+  position: absolute;
+  inset: 0;
+  /* Gradient stops are in px, so the arch itself shows the whole blue -> light range
+     no matter how much of the full-bleed panel is clipped away. */
+  background: linear-gradient(
+    180deg,
+    var(--sr-arch-a) var(--sr-at, 20%),
+    var(--sr-arch-b) calc(var(--sr-at, 20%) + var(--sr-ah, 60%))
+  );
+  will-change: clip-path;
+}
+.sr-arch__content {
+  position: absolute;
+  left: var(--sr-al, 35%);
+  top: var(--sr-at, 20%);
+  width: var(--sr-aw, 30%);
+  height: var(--sr-ah, 60%);
+  padding: calc(var(--sr-aw, 300px) * 0.3) calc(var(--sr-aw, 300px) * 0.11) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-sizing: border-box;
+}
+.sr-eyebrow {
+  font-family: var(--sr-font-mono);
+  font-size: clamp(0.62rem, calc(var(--sr-aw, 300px) * 0.024), 0.72rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sr-muted);
+  margin: 0;
+}
+.sr-heading {
+  font-family: var(--sr-font-display);
+  font-weight: 500;
+  font-size: clamp(1.2rem, calc(var(--sr-aw, 300px) * 0.088), 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+.sr-body {
+  font-family: var(--sr-font-body);
+  font-size: clamp(0.72rem, calc(var(--sr-aw, 300px) * 0.04), 1rem);
+  line-height: 1.55;
+  color: rgba(244, 246, 255, 0.88);
+  margin: 0;
+}
+.sr-signature {
+  font-family: var(--sr-font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, calc(var(--sr-aw, 300px) * 0.1), 2.5rem);
+  margin: auto 0 0;
+  padding-bottom: calc(var(--sr-ah, 400px) * 0.1);
+  opacity: 0.95; /* checker assumes 0.95 */
+}
+
+/* ---- Stats ---- */
+.sr-stats {
+  display: contents; /* desktop: children position against .sr-stage */
+}
+.sr-stat {
+  position: absolute;
+  width: max-content;
+  max-width: var(--sr-labw, 14rem);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.sr-stat[data-sr-stat="tl"] { left: var(--sr-xl); top: var(--sr-yt); }
+.sr-stat[data-sr-stat="tr"] { left: var(--sr-xr); top: var(--sr-yt); }
+.sr-stat[data-sr-stat="bl"] { left: var(--sr-xl); top: var(--sr-yb); }
+.sr-stat[data-sr-stat="br"] { left: var(--sr-xr); top: var(--sr-yb); }
+
+.sr-stat__num {
+  order: 1;
+  margin: 0;
+  font-family: var(--sr-font-display);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 4.2vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.sr-stat__label {
+  order: 2;
+  font-family: var(--sr-font-mono);
+  font-size: 0.66rem;
+  line-height: 1.7;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sr-ink);
+  opacity: 0.85;
+}
+
+/* ---- Tablet / phone: arch up top, 2x2 stat grid below, no connector lines ---- */
+@media (max-width: 1023px) {
+  .sr-lines { display: none; }
+  .sr-ghost { font-size: clamp(7rem, 46vw, 16rem); }
+  .sr-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem 1.25rem;
+    position: absolute;
+    left: 6vw;
+    right: 6vw;
+    bottom: max(2.25rem, 5svh);
+  }
+  .sr-stat,
+  .sr-stat[data-sr-stat] {
+    position: static;
+    left: auto;
+    top: auto;
+    max-width: none;
+    width: auto;
+    gap: 0.6rem;
+  }
+  .sr-arch__content {
+    padding-top: calc(var(--sr-aw, 300px) * 0.25);
+    gap: 0.65rem;
+  }
+  .sr-signature { padding-bottom: calc(var(--sr-ah, 400px) * 0.07); }
+  .sr-stat__num { font-size: clamp(2.2rem, 9vw, 3.25rem); }
+  .sr-stat__label { font-size: 0.58rem; letter-spacing: 0.1em; line-height: 1.6; }
+}
+
+/* ---- Screen-reader-only helper ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

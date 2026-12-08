@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scroll reveal system — motion-recipes</title>
+  <style>
+    :root { --ink:#0f1222; --paper:#f6f4ef; --muted:#5b6070; --accent:#3a4da8; --line:#d9d6cc; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--paper); }
+    a { color: var(--accent); }
+    .back { position:fixed; top:14px; left:14px; z-index:5; font-size:.8rem; background:#fff; border:1px solid var(--line); border-radius:99px; padding:.35rem .8rem; text-decoration:none; }
+    main { max-width: 860px; margin: 0 auto; padding: 18vh 24px 30vh; }
+    h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 1rem; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.02em; margin: 0 0 .5rem; }
+    p { color: var(--muted); max-width: 60ch; }
+    section { padding: 16vh 0 0; }
+    hr { border: 0; height: 1px; background: var(--ink); transform-origin: left; margin: 0 0 2rem; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 1.5rem; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px; }
+    .card b { display:block; font-size:2.4rem; letter-spacing:-.03em; font-variant-numeric: tabular-nums; }
+    .frame { overflow:hidden; border-radius:16px; height: 320px; margin-top:1.5rem; background:#ddd; }
+    .frame > div { height: 120%; background: linear-gradient(135deg, #3a4da8, #e9b44c 55%, #d9534f); }
+    code { background:#fff; border:1px solid var(--line); border-radius:6px; padding:.1rem .4rem; font-size:.85em; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← All recipes</a>
+  <main>
+    <h1 data-reveal="mask">Scroll reveals, one system.</h1>
+    <p data-reveal>Scroll down. Every element below is animated by a single data attribute: <code>data-reveal</code>, <code>mask</code>, <code>line</code>, <code>card</code>, <code>data-parallax</code> and <code>data-count</code>.</p>
+
+    <section>
+      <hr data-reveal="line" />
+      <h2 data-reveal="mask">Fade up is the default.</h2>
+      <p data-reveal>Plain text and groups ease up 28px while fading in. Siblings entering together are staggered by 80ms.</p>
+      <p data-reveal>This second paragraph arrives in the same batch, so it follows the first.</p>
+    </section>
+
+    <section>
+      <hr data-reveal="line" />
+      <h2 data-reveal="mask">Cards settle in.</h2>
+      <div class="grid">
+        <div class="card" data-reveal="card"><b data-count="42" data-suffix="%">42%</b>sample metric</div>
+        <div class="card" data-reveal="card"><b data-count="1200" data-suffix="+">1,200+</b>sample metric</div>
+        <div class="card" data-reveal="card"><b data-count="18" data-prefix="+" data-suffix="%">+18%</b>sample metric</div>
+      </div>
+      <p data-reveal style="margin-top:1.5rem">Numbers count up and always land on the authored text, so <code>1,200+</code> keeps its comma.</p>
+    </section>
+
+    <section>
+      <hr data-reveal="line" />
+      <h2 data-reveal="mask">Parallax drifts against the scroll.</h2>
+      <div class="frame"><div data-parallax></div></div>
+    </section>
+  </main>
+  <script src="./bundle.js"></script>
+</body>
+</html>

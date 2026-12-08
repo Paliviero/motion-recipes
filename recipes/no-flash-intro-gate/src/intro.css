@@ -1,0 +1,21 @@
+/* Intro overlay. Hidden by default; the gate script reveals it before first paint.
+   If JavaScript fails for ANY reason, a pure-CSS failsafe hides it after 6s,
+   so a visitor can never be locked behind an intro. */
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  place-items: center;
+  animation: intro-failsafe 0s linear 6s forwards;
+}
+
+@keyframes intro-failsafe {
+  to { visibility: hidden; pointer-events: none; }
+}
+
+/* Reduced motion: the gate never reveals the overlay, and this makes sure of it
+   even if markup is rendered with the class already visible. */
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none !important; }
+}

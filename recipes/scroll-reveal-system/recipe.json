@@ -1,0 +1,11 @@
+{
+  "title": "Scroll reveal system",
+  "summary": "One data-attribute API for fade, mask wipe, drawn hairlines, card settle, parallax and count-up numbers. Content stays visible without JavaScript.",
+  "category": "scroll",
+  "tags": ["scroll", "gsap", "reveal", "count-up", "parallax", "vanilla"],
+  "tech": ["GSAP", "ScrollTrigger", "vanilla JS"],
+  "reducedMotion": "Nothing moves and nothing counts; content is simply shown in its final state.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "easy",
+  "status": "stable"
+}

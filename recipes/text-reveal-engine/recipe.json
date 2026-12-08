@@ -1,0 +1,11 @@
+{
+  "title": "Text reveal engine",
+  "summary": "Reveal text by letter, word or line with eight effects. Accessible splitting (the pieces are aria-hidden, the real text is exposed once), layout-measured lines that re-flow on resize, and zero dependencies.",
+  "category": "text",
+  "tags": ["text", "split-text", "a11y", "waapi", "letter", "word", "line", "zero-dependency"],
+  "tech": ["Web Animations API", "vanilla JS"],
+  "reducedMotion": "The text is never split or hidden; it is shown exactly as authored.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "medium",
+  "status": "stable"
+}

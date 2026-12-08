@@ -1,0 +1,11 @@
+{
+  "title": "Pinned arch + metrics reveal",
+  "summary": "A full-bleed panel pins, closes into an arch as you scroll, then four metrics count up and connect to the arch with drawn lines. Framework-free core, React wrapper included.",
+  "category": "scroll",
+  "tags": ["scroll", "pinned", "scrub", "clip-path", "svg", "counters", "gsap"],
+  "tech": ["GSAP", "ScrollTrigger", "TypeScript", "React (optional)"],
+  "reducedMotion": "No pin and no scrub: the finished arch, final numbers and connector lines render immediately.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "advanced",
+  "status": "stable"
+}

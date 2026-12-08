@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glass lens headline — motion-recipes</title>
+  <link rel="stylesheet" href="./bundle.css" />
+  <style>
+    body { margin:0; background:#0a0f24; color:#f4f6ff; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { min-height:100vh; display:grid; place-content:center; padding: 0 5vw; }
+    h1 { margin:0; font-size: clamp(2.6rem, 9vw, 7.5rem); line-height:1.05; letter-spacing:-.035em; font-weight:700; }
+    h1 .glass-line { display:block; width:max-content; }
+    p { color:#a9b8f0; max-width:60ch; margin:2rem 0 0; }
+    .back { position:fixed; top:14px; left:14px; z-index:5; font-size:.8rem; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); border-radius:99px; padding:.35rem .8rem; text-decoration:none; color:#f4f6ff; }
+    code { background:rgba(255,255,255,.08); border-radius:6px; padding:.1rem .4rem; font-size:.85em; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← All recipes</a>
+  <main>
+    <h1>
+      <span class="glass-line" data-glass><span data-h-text>Glass that</span></span>
+      <span class="glass-line" data-glass><span data-h-text>bends type.</span></span>
+    </h1>
+    <p>The real text stays underneath, selectable and readable. The lens carries an <code>aria-hidden</code> copy through an SVG refraction filter with chromatic dispersion. With reduced motion enabled, no lens is created at all.</p>
+  </main>
+  <script src="./bundle.js"></script>
+</body>
+</html>

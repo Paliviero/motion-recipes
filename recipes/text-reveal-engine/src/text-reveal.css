@@ -1,0 +1,48 @@
+/* Text reveal engine styles. Everything is structural; the look of the text is yours. */
+
+/* Hidden only while the script measures and splits (it removes the class, with a 3s failsafe).
+   Without JavaScript the class is never added, so the text is simply visible. */
+.tr-pending { visibility: hidden; }
+
+/* The real text for assistive tech. Visually hidden, and excluded from selection/copy
+   so copying a heading never duplicates it. */
+.tr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tr-visual { display: block; }
+
+/* Letters stay together as a word. */
+.tr-word { display: inline-block; white-space: nowrap; }
+
+.tr-unit { display: inline-block; vertical-align: top; }
+.tr-inner { display: inline-block; will-change: transform, opacity; }
+
+/* Mask effects clip each piece. A little padding keeps descenders and italic overhang from
+   being cut off; the negative margin cancels it so layout does not move. */
+.tr-mask {
+  overflow: hidden;
+  padding: 0.04em 0.06em 0.16em;
+  margin: -0.04em -0.06em -0.16em;
+}
+
+/* A line is measured, then fixed: it must not re-wrap inside its own box. */
+[data-tr-split="line"] .tr-inner { white-space: nowrap; }
+
+/* Kerning across split letters is lost; ligatures would break mid-pair. */
+[data-tr-split="letter"] { font-variant-ligatures: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-pending { visibility: visible; }
+}

@@ -1,0 +1,26 @@
+{
+  "$description": "Shared motion tokens used across recipes. CSS cubic-bezier values are close approximations of the named GSAP eases.",
+  "ease": {
+    "out":   { "gsap": "expo.out",    "css": "cubic-bezier(0.16, 1, 0.3, 1)", "use": "Entrances: things arriving on screen" },
+    "inOut": { "gsap": "power4.inOut", "css": "cubic-bezier(0.77, 0, 0.175, 1)", "use": "Panels and wipes that travel across the screen" }
+  },
+  "duration": {
+    "fast": { "seconds": 0.35, "use": "Hover and small state changes" },
+    "base": { "seconds": 0.7,  "use": "Most entrances" },
+    "slow": { "seconds": 1.1,  "use": "Large wipes, hero moments" }
+  },
+  "stagger": {
+    "tight": { "seconds": 0.045, "use": "Letters" },
+    "base":  { "seconds": 0.08,  "use": "Siblings in a group" }
+  },
+  "viewport": {
+    "revealStart": "top 88%",
+    "belowFoldThreshold": 0.92
+  },
+  "rules": [
+    "Respect prefers-reduced-motion: show the finished state, do not just shorten durations.",
+    "Never leave content hidden if JavaScript fails.",
+    "Animate transform and opacity; avoid layout properties.",
+    "Entrances use ease.out; things that travel use ease.inOut."
+  ]
+}

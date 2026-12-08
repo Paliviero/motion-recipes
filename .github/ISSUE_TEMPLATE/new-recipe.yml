@@ -1,0 +1,35 @@
+name: Recipe request or proposal
+description: Suggest a motion recipe, or propose one you want to build.
+labels: [recipe]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Recipe name
+      placeholder: e.g. Horizontal pinned gallery
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: What should it do?
+      description: Describe the motion precisely. Distances, timing and triggers help.
+    validations:
+      required: true
+  - type: textarea
+    id: reduced
+    attributes:
+      label: What should reduced motion show?
+      description: Describe the finished state for people who prefer less motion.
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Will you build it?
+      options:
+        - I am requesting it
+        - I will build it
+        - I would like to build it with guidance
+    validations:
+      required: true

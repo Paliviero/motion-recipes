@@ -1,0 +1,11 @@
+{
+  "title": "Infinite marquee",
+  "summary": "A seamless, edge-faded logo or tool strip in pure CSS. Duplicate row is hidden from assistive tech; reduced motion makes it static and wrapping.",
+  "category": "loop",
+  "tags": ["marquee", "css-only", "loop", "mask", "a11y"],
+  "tech": ["CSS"],
+  "reducedMotion": "The animation stops, the strip wraps into a normal list, and the duplicate row is removed.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "easy",
+  "status": "stable"
+}

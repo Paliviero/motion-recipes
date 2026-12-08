@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>No-flash intro gate — motion-recipes</title>
+  <!-- The gate: runs before first paint. Output of introGateScript({ paths: "*" }). -->
+  <script>
+(function(){
+  var p = 'skip';
+  try {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var okPath = true;
+    var seen = false;
+    if (!reduce && okPath && !seen) p = 'play';
+  } catch (e) {}
+  window.__intro = p;
+  if (p === 'play') {
+    var s = document.createElement('style');
+    s.textContent = 'html .intro{display:grid}';
+    document.head.appendChild(s);
+  }
+})();
+  </script>
+  <link rel="stylesheet" href="./bundle.css" />
+  <style>
+    body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background:#f6f4ef; color:#0f1222; }
+    main { min-height:100vh; display:grid; place-content:center; text-align:center; padding:0 24px; }
+    h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); letter-spacing:-.03em; line-height:1.02; margin:0 0 .6rem; }
+    p { color:#5b6070; max-width:52ch; margin:.4rem auto; }
+    .back { position:fixed; top:14px; left:14px; z-index:5; font-size:.8rem; background:#fff; border:1px solid #d9d6cc; border-radius:99px; padding:.35rem .8rem; text-decoration:none; color:#3a4da8; }
+    button { margin-top:1rem; font:inherit; padding:.6rem 1.2rem; border-radius:99px; border:1px solid #0f1222; background:#0f1222; color:#fff; cursor:pointer; }
+    code { background:#fff; border:1px solid #d9d6cc; border-radius:6px; padding:.1rem .4rem; font-size:.85em; }
+
+    /* The overlay: two panels that part, over a centred word. */
+    .intro { background: transparent; }
+    .intro__panel { position:absolute; left:0; right:0; height:50.5%; background:#0f1222; }
+    .intro__panel--top { top:0; }
+    .intro__panel--bottom { bottom:0; }
+    .intro__word { position:relative; color:#f4f6ff; font-size:clamp(1.4rem, 5vw, 2.2rem); letter-spacing:.14em; text-transform:uppercase; font-weight:600; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← All recipes</a>
+
+  <!-- Rendered in the initial HTML, so it covers the page from the very first frame. -->
+  <div class="intro" aria-hidden="true">
+    <span class="intro__panel intro__panel--top"></span>
+    <span class="intro__panel intro__panel--bottom"></span>
+    <span class="intro__word">Welcome</span>
+  </div>
+
+  <main>
+    <div>
+      <h1>No flash. No lock-in.</h1>
+      <p>The decision to play an intro is made in a tiny inline script <em>before first paint</em> and stored on <code>window</code>, not on <code>&lt;html&gt;</code>. A CSS failsafe removes the overlay after 6 seconds even if every script fails.</p>
+      <p>Reload to replay. Turn on <em>reduce motion</em> in your OS and the intro is skipped entirely.</p>
+      <button type="button" id="replay">Replay intro</button>
+    </div>
+  </main>
+  <script src="./bundle.js"></script>
+</body>
+</html>

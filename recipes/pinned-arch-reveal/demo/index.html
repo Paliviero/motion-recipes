@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pinned arch reveal — motion-recipes</title>
+  <link rel="stylesheet" href="./bundle.css" />
+  <style>
+    body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background:#f6f4ef; color:#0f1222; }
+    .pad { min-height: 90vh; display:grid; place-content:center; text-align:center; padding: 0 24px; }
+    .pad h1 { font-size: clamp(2.2rem, 6vw, 4rem); letter-spacing:-.03em; margin:0 0 .5rem; line-height:1.05; }
+    .pad p { color:#5b6070; max-width:48ch; margin:0 auto; }
+    .back { position:fixed; top:14px; left:14px; z-index:50; font-size:.8rem; background:#fff; border:1px solid #d9d6cc; border-radius:99px; padding:.35rem .8rem; text-decoration:none; color:#3a4da8; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← All recipes</a>
+  <div class="pad"><div><h1>Keep scrolling.</h1><p>The next section pins, closes into an arch, then reveals four counted metrics with connector lines.</p></div></div>
+
+  <section class="sr-root" aria-labelledby="stats-reveal-title">
+    <div class="sr-stage" data-sr-stage>
+      <div class="sr-ghost" data-sr-ghost aria-hidden="true">Impact</div>
+
+      <svg class="sr-lines" data-sr-lines aria-hidden="true" focusable="false">
+        <g><path data-sr-path="tl" /><circle data-sr-dot="tl" /></g>
+        <g><path data-sr-path="tr" /><circle data-sr-dot="tr" /></g>
+        <g><path data-sr-path="bl" /><circle data-sr-dot="bl" /></g>
+        <g><path data-sr-path="br" /><circle data-sr-dot="br" /></g>
+      </svg>
+
+      <dl class="sr-stats">
+        <div class="sr-stat" data-sr-stat="tl">
+          <dt class="sr-stat__label"><span class="sr-only">42% </span>Sample metric one</dt>
+          <dd class="sr-stat__num"><span data-sr-count data-target="42" data-suffix="%" aria-hidden="true">42%</span></dd>
+        </div>
+        <div class="sr-stat" data-sr-stat="tr">
+          <dt class="sr-stat__label"><span class="sr-only">120+ </span>Sample metric two</dt>
+          <dd class="sr-stat__num"><span data-sr-count data-target="120" data-suffix="+" aria-hidden="true">120+</span></dd>
+        </div>
+        <div class="sr-stat" data-sr-stat="bl">
+          <dt class="sr-stat__label"><span class="sr-only">18 </span>Sample metric three</dt>
+          <dd class="sr-stat__num"><span data-sr-count data-target="18" data-suffix="" aria-hidden="true">18</span></dd>
+        </div>
+        <div class="sr-stat" data-sr-stat="br">
+          <dt class="sr-stat__label"><span class="sr-only">96% </span>Sample metric four</dt>
+          <dd class="sr-stat__num"><span data-sr-count data-target="96" data-suffix="%" aria-hidden="true">96%</span></dd>
+        </div>
+      </dl>
+
+      <div class="sr-arch" data-sr-arch>
+        <div class="sr-arch__content">
+          <p class="sr-eyebrow">• By the numbers</p>
+          <h2 class="sr-heading" id="stats-reveal-title">Numbers that earn their place.</h2>
+          <p class="sr-body">One pinned, scrubbed timeline closes the section into an arch. A second, time-based timeline counts the numbers so they always finish cleanly.</p>
+          <p class="sr-signature">Your Name</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pad"><div><h1>Released.</h1><p>The pin lets go and the page carries on. Resize the window: connector lines are rebuilt from the measured layout.</p></div></div>
+  <script src="./bundle.js"></script>
+</body>
+</html>

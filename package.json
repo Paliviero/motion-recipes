@@ -1,0 +1,21 @@
+{
+  "name": "motion-recipes",
+  "version": "0.1.0",
+  "description": "Prompt-ready, production-grade web motion recipes: each one ships the prompt, tested code, a live demo and reduced-motion handling.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "dev": "npm run build && npx --yes serve dist -l 4173",
+    "test:e2e": "npm run build && python3 tests/e2e.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "gsap": "^3.12.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Paliviero/motion-recipes.git"
+  }
+}

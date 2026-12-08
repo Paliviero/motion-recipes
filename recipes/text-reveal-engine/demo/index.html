@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Text reveal engine — motion-recipes</title>
+  <link rel="stylesheet" href="./bundle.css" />
+  <style>
+    :root { --ink:#0f1222; --paper:#f6f4ef; --muted:#5b6070; --line:#d9d6cc; --accent:#3a4da8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--paper); }
+    .back { position:fixed; top:14px; left:14px; z-index:6; font-size:.8rem; background:#fff; border:1px solid var(--line); border-radius:99px; padding:.35rem .8rem; text-decoration:none; color:var(--accent); }
+    header { max-width:1100px; margin:0 auto; padding:14vh 24px 4vh; }
+    h1 { font-size:clamp(2.2rem,6vw,4rem); letter-spacing:-.03em; line-height:1.05; margin:0 0 .6rem; }
+    header p { color:var(--muted); max-width:62ch; }
+    .bar { position:sticky; top:0; z-index:5; background:rgba(246,244,239,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .bar > div { max-width:1100px; margin:0 auto; padding:12px 24px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    fieldset { border:0; padding:0; margin:0; display:flex; gap:6px; }
+    fieldset legend { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+    .seg label { border:1px solid var(--line); border-radius:99px; padding:.3rem .9rem; cursor:pointer; font-size:.85rem; background:#fff; }
+    .seg input { position:absolute; opacity:0; }
+    .seg input:checked + span { font-weight:700; }
+    .seg label:has(input:checked) { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .seg label:has(input:focus-visible) { outline:3px solid var(--accent); outline-offset:2px; }
+    button { font:inherit; font-size:.85rem; border:1px solid var(--ink); background:var(--ink); color:#fff; border-radius:99px; padding:.4rem 1rem; cursor:pointer; }
+    button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    main { max-width:1100px; margin:0 auto; padding:24px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-top:8px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px; min-height:210px; }
+    .sample { font-size:1.9rem; line-height:1.12; letter-spacing:-.02em; margin:0 0 1rem; }
+    .tag { margin:0; font:600 .72rem ui-monospace, Menlo, monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+    section.panel { margin-top:64px; }
+    h2 { font-size:1.6rem; letter-spacing:-.02em; margin:0 0 .4rem; }
+    .panel p.sub { color:var(--muted); max-width:62ch; margin:0 0 1rem; }
+    .row { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:16px; }
+    #para-wrap { width:620px; max-width:100%; background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px; transition:width .2s; }
+    #para { font-size:1.35rem; line-height:1.35; margin:0; }
+    .sr-box { background:#0f1222; color:#e8ebff; border-radius:14px; padding:16px 20px; font:.85rem/1.5 ui-monospace, Menlo, monospace; }
+    .spacer { height:30vh; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← All recipes</a>
+  <header>
+    <h1>Text reveals that stay readable.</h1>
+    <p>Eight effects at three split levels. The visible pieces are <code>aria-hidden</code>; a hidden copy carries the real sentence, so a screen reader announces it once. Switch the split, then scroll: each card plays when it enters the viewport.</p>
+  </header>
+
+  <div class="bar"><div>
+    <fieldset class="seg"><legend>Split level</legend>
+      <label><input type="radio" name="split" value="letter" checked /><span>Letter</span></label>
+      <label><input type="radio" name="split" value="word" /><span>Word</span></label>
+      <label><input type="radio" name="split" value="line" /><span>Line</span></label>
+    </fieldset>
+    <button type="button" id="replay">Replay all</button>
+  </div></div>
+
+  <main>
+    <div class="grid" id="grid" aria-label="Effects"></div>
+
+    <section class="panel">
+      <h2>Line splitting follows the layout</h2>
+      <p class="sub">Lines are measured from the rendered text, after fonts load, and re-measured when the width changes. Drag the slider: the line count updates and nothing wraps differently from what was measured.</p>
+      <div class="row">
+        <label for="width">Width</label>
+        <input id="width" type="range" min="260" max="900" value="620" />
+        <span id="lines-info" aria-live="polite"></span>
+        <button type="button" id="para-replay">Replay</button>
+      </div>
+      <div id="para-wrap">
+        <p id="para">Good motion explains the interface, then gets out of the way. When a reader asks for less movement, they should receive the same words, simply still.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>What assistive technology receives</h2>
+      <p class="sub">Splitting text into spans can make screen readers spell it out letter by letter. Here the pieces are hidden from them and the full text is exposed once.</p>
+      <div class="sr-box" id="sr-out" aria-live="polite">…</div>
+    </section>
+    <div class="spacer"></div>
+  </main>
+  <script src="./bundle.js"></script>
+</body>
+</html>

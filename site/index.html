@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>motion-recipes — prompt-ready web motion</title>
+  <meta name="description" content="Prompt-ready, production-grade web motion recipes. Each one ships the prompt, tested code, a live demo and reduced-motion handling." />
+  <style>
+    :root {
+      --bg:#f6f4ef; --ink:#0f1222; --muted:#5b6070; --line:#dcd9ce; --card:#fff;
+      --accent:#3a4da8; --accent-ink:#fff; --chip:#eceae2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0a0f24; --ink:#f4f6ff; --muted:#a3acd0; --line:#222a4d; --card:#10173a; --accent:#a9b8f0; --accent-ink:#0a0f24; --chip:#1a2250; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header.hero { padding: 12vh 0 7vh; }
+    .eyebrow { font: 600 .75rem/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+    h1 { font-size: clamp(2.4rem, 7vw, 5rem); line-height:1.02; letter-spacing:-.04em; margin:.9rem 0 1rem; max-width: 16ch; }
+    .lede { font-size: clamp(1.05rem, 2vw, 1.25rem); color:var(--muted); max-width: 58ch; margin:0; }
+    .pillars { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.6rem; }
+    .pillars span { background:var(--chip); border-radius:99px; padding:.35rem .85rem; font-size:.85rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:.5rem; margin: 2rem 0 1.2rem; }
+    .toolbar button { font:inherit; font-size:.85rem; border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:99px; padding:.4rem .9rem; cursor:pointer; }
+    .toolbar button[aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; padding-bottom: 10vh; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:.9rem; }
+    .card h2 { font-size:1.35rem; letter-spacing:-.02em; margin:0; }
+    .card p { margin:0; color:var(--muted); font-size:.95rem; }
+    .meta { display:flex; flex-wrap:wrap; gap:.4rem; }
+    .meta span { font-size:.72rem; background:var(--chip); border-radius:6px; padding:.15rem .5rem; }
+    .meta .lvl { background:transparent; border:1px solid var(--line); }
+    .rm { font-size:.8rem; color:var(--muted); border-top:1px dashed var(--line); padding-top:.7rem; margin-top:auto; }
+    .rm b { color:var(--ink); }
+    .actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .btn { font:inherit; font-size:.85rem; font-weight:600; text-decoration:none; border-radius:99px; padding:.5rem 1rem; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+    .btn.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+    .btn:focus-visible, .toolbar button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    footer { border-top:1px solid var(--line); padding: 36px 0 60px; color:var(--muted); font-size:.9rem; }
+    footer a { color:var(--ink); }
+    .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+    dialog { border:1px solid var(--line); border-radius:20px; background:var(--card); color:var(--ink); max-width:min(760px, 92vw); width:100%; padding:0; }
+    dialog::backdrop { background: rgb(0 0 0 / .5); }
+    .dlg-head { display:flex; justify-content:space-between; align-items:center; padding:18px 22px; border-bottom:1px solid var(--line); }
+    .dlg-head h3 { margin:0; font-size:1.05rem; }
+    pre { margin:0; padding:20px 22px; white-space:pre-wrap; font: .85rem/1.55 ui-monospace, "SF Mono", Menlo, monospace; max-height:60vh; overflow:auto; }
+    .dlg-foot { padding:14px 22px; border-top:1px solid var(--line); display:flex; gap:.5rem; justify-content:flex-end; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Open source · MIT code · CC BY prompts</p>
+      <h1>Web motion you can prompt for.</h1>
+      <p class="lede">Every recipe ships four things: the <strong>prompt</strong> that reproduces it with an AI coding tool, the <strong>tested code</strong>, a <strong>live demo</strong>, and a clear <strong>reduced-motion</strong> behaviour. Copy the prompt, or take the code.</p>
+      <div class="pillars"><span>Prompt included</span><span>Reduced-motion first</span><span>No content hidden without JS</span><span>Accessibility notes</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar" role="group" aria-label="Filter recipes by category" id="filters"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Tokens: <a href="./tokens/motion.json">motion.json</a> · <a href="./tokens/motion.css">motion.css</a> · <a href="./recipes.json">recipes.json</a> <span id="repo-link"></span></p>
+      <p>Found a bug or built a recipe? Contributions are welcome. Every recipe must pass the quality gate (prompt, demo, accessibility, reduced motion).</p>
+    </div>
+  </footer>
+
+  <dialog id="dlg" aria-labelledby="dlg-title">
+    <div class="dlg-head"><h3 id="dlg-title">Prompt</h3><button class="btn" id="dlg-close" type="button">Close</button></div>
+    <pre id="dlg-body" tabindex="0"></pre>
+    <div class="dlg-foot"><button class="btn primary" id="dlg-copy" type="button">Copy prompt</button></div>
+  </dialog>
+
+  <script>
+    (async function () {
+      const res = await fetch("./recipes.json");
+      const data = await res.json();
+      const recipes = data.recipes;
+      const grid = document.getElementById("grid");
+      const filters = document.getElementById("filters");
+      const dlg = document.getElementById("dlg");
+      const body = document.getElementById("dlg-body");
+      const title = document.getElementById("dlg-title");
+      let current = "";
+
+      if (data.repo) {
+        document.getElementById("repo-link").innerHTML = '· <a href="' + data.repo + '">GitHub</a>';
+      }
+
+      const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      // The copyable prompt is the fenced ```text block in prompt.md.
+      const promptOnly = (md) => { const m = md.match(/```text\n([\s\S]*?)```/); return m ? m[1].trim() : md; };
+
+      const cats = ["all", ...Array.from(new Set(recipes.map((r) => r.category)))];
+      let active = "all";
+      function renderFilters() {
+        filters.innerHTML = cats.map((c) => '<button type="button" data-c="' + c + '" aria-pressed="' + (c === active) + '">' + c + "</button>").join("");
+      }
+      function render() {
+        const list = recipes.filter((r) => active === "all" || r.category === active);
+        grid.innerHTML = list.map((r) => (
+          '<article class="card">' +
+            "<h2>" + esc(r.title) + "</h2>" +
+            "<p>" + esc(r.summary) + "</p>" +
+            '<div class="meta">' + r.tech.map((t) => "<span>" + esc(t) + "</span>").join("") + '<span class="lvl">' + esc(r.difficulty) + "</span>" + (r.status !== "stable" ? '<span class="lvl">' + esc(r.status) + "</span>" : "") + "</div>" +
+            '<p class="rm"><b>Reduced motion:</b> ' + esc(r.reducedMotion) + "</p>" +
+            '<div class="actions">' +
+              '<a class="btn primary" href="./recipes/' + r.slug + '/">Live demo</a>' +
+              '<button class="btn" type="button" data-prompt="' + r.slug + '">View prompt</button>' +
+              (data.repo ? '<a class="btn" href="' + data.repo + "/tree/main/recipes/" + r.slug + '">Source</a>' : "") +
+            "</div>" +
+          "</article>"
+        )).join("");
+      }
+      filters.addEventListener("click", (e) => { const b = e.target.closest("button[data-c]"); if (!b) return; active = b.dataset.c; renderFilters(); render(); });
+      grid.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-prompt]"); if (!b) return;
+        const r = recipes.find((x) => x.slug === b.dataset.prompt);
+        current = promptOnly(r.prompt); title.textContent = "Prompt · " + r.title; body.textContent = current; dlg.showModal();
+      });
+      document.getElementById("dlg-close").addEventListener("click", () => dlg.close());
+      document.getElementById("dlg-copy").addEventListener("click", async (e) => {
+        try { await navigator.clipboard.writeText(current); e.target.textContent = "Copied"; } catch { e.target.textContent = "Select and copy manually"; }
+        setTimeout(() => (e.target.textContent = "Copy prompt"), 1600);
+      });
+      renderFilters(); render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "title": "Glass lens headline",
+  "summary": "A liquid-glass lens glides along a headline, bending and splitting the letters through an SVG refraction filter. The real text stays selectable underneath.",
+  "category": "text",
+  "tags": ["text", "svg-filter", "refraction", "glass", "headline", "gsap"],
+  "tech": ["GSAP", "SVG filters", "Canvas", "CSS"],
+  "reducedMotion": "No lens is created; the headline renders as plain static text.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "advanced",
+  "status": "experimental"
+}
