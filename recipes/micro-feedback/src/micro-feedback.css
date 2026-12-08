@@ -1,0 +1,48 @@
+/* Micro-feedback: four small CSS animations that tell people something happened. */
+:root {
+  --mf-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --mf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Status dot: a light that breathes, with a ring pulsing outward. The thin dark rim
+      keeps it visible on light backgrounds. */
+.status-dot {
+  --status: #4ade80;
+  position: relative; display: inline-block; flex: none;
+  width: .5rem; height: .5rem; border-radius: 50%; background: var(--status);
+  box-shadow: 0 0 0 1px rgb(22 101 52 / .25), 0 0 8px rgb(74 222 128 / .55);
+  animation: mf-breathe 2.4s ease-in-out infinite;
+}
+.status-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--status);
+  animation: mf-pulse 2.4s var(--mf-ease-out) infinite;
+}
+@keyframes mf-pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+@keyframes mf-breathe { 50% { box-shadow: 0 0 0 1px rgb(22 101 52 / .25), 0 0 14px rgb(74 222 128 / .85); } }
+
+/* 2. Field error: slides down 4px into place under its field. */
+.form-error { animation: mf-drop 240ms var(--mf-ease-out) both; }
+@keyframes mf-drop { from { opacity: 0; transform: translateY(-4px); } }
+
+/* 3. Step change: the new step arrives from the side it was reached from. */
+.flow-step { animation: mf-in-fwd 520ms var(--mf-ease-out) both; }
+.flow-step[data-dir="back"] { animation-name: mf-in-back; }
+@keyframes mf-in-fwd { from { opacity: 0; transform: translateX(28px); } }
+@keyframes mf-in-back { from { opacity: 0; transform: translateX(-28px); } }
+
+/* 4. Sent: the circle draws, then the tick. Dash lengths match the SVG in the demo
+      (circle r=22 → ~140, tick → ~32); recompute them for your own paths. */
+.form-sent { animation: mf-drop 400ms var(--mf-ease-out) both; }
+.form-sent__check circle { stroke-dasharray: 140; stroke-dashoffset: 140; animation: mf-draw 700ms var(--mf-ease) 100ms forwards; }
+.form-sent__check path { stroke-dasharray: 32; stroke-dashoffset: 32; animation: mf-draw 450ms var(--mf-ease) 500ms forwards; }
+@keyframes mf-draw { to { stroke-dashoffset: 0; } }
+
+@keyframes mf-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot, .status-dot::after { animation: none; }
+  .form-error, .form-sent { animation: none; }
+  /* Steps still change with a short fade, without movement: the change itself is information. */
+  .flow-step, .flow-step[data-dir="back"] { animation: mf-fade 200ms ease both; }
+  .form-sent__check circle, .form-sent__check path { animation: none; stroke-dashoffset: 0; }
+}

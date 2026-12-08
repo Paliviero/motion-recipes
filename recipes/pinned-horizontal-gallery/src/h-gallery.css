@@ -1,0 +1,11 @@
+/* Pinned horizontal gallery: layout per breakpoint. Motion lives in h-gallery.js. */
+.hg { position: relative; overflow: hidden; }
+.hg-pin { display: flex; flex-direction: column; gap: 3rem; padding: clamp(5rem, 9vw, 8rem) var(--hg-gutter, 24px); }
+.hg-track { display: grid; gap: 3.5rem; }
+@media (min-width: 640px) { .hg-track { grid-template-columns: 1fr 1fr; column-gap: var(--hg-gutter, 24px); } }
+@media (min-width: 1024px) {
+  .hg-pin { height: 100dvh; justify-content: center; gap: clamp(2rem, 5dvh, 3.5rem); padding-block: 0; }
+  /* One travelling line. The first card starts half-way across the screen. */
+  .hg-track { display: flex; width: max-content; gap: clamp(1.5rem, 2.6vw, 2.75rem); padding-left: 52vw; padding-right: var(--hg-gutter, 24px); }
+  [data-h-card] { width: min(34vw, 58dvh, 34rem); flex: none; }
+}

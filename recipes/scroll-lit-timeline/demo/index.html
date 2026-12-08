@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scroll-lit timeline — motion-recipes</title>
+  <link rel="stylesheet" href="./bundle.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background:#0a0f24; color:#f4f6ff; }
+    .back { position:fixed; top:14px; left:14px; z-index:5; font-size:.8rem; background:#fff; color:#3a4da8; border-radius:99px; padding:.35rem .8rem; text-decoration:none; }
+    header { max-width:56rem; margin:0 auto; padding:22vh 24px 6vh; text-align:center; }
+    h1 { font-size:clamp(2.6rem,7vw,5.5rem); line-height:.95; letter-spacing:-.045em; margin:0 0 1rem; }
+    header p { color:#a3acd0; max-width:36rem; margin:0 auto; }
+    main { max-width:72rem; margin:0 auto; padding:0 24px 40vh; }
+    .period { margin:0; font-size:clamp(1.75rem,3.2vw,2.75rem); font-weight:650; letter-spacing:-.03em; line-height:1;
+      background:linear-gradient(#a9b8f0,#6a5acd); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    h3 { margin:1.1rem 0 .4rem; font-size:clamp(1.3rem,2vw,1.7rem); letter-spacing:-.02em; }
+    .body { margin:0; color:#a3acd0; max-width:30rem; }
+    @media (min-width:768px) { li:nth-child(odd) .body { margin-left:auto; } }
+    footer { text-align:center; color:#a3acd0; padding:0 24px 20vh; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← All recipes</a>
+  <header>
+    <h1>The journey, lit as you scroll.</h1>
+    <p>Scroll down. The line is drawn through each milestone's real position; a light travels at its head and switches each one on as it arrives. Resize the window: the curve is re-measured.</p>
+  </header>
+  <main>
+    <div class="tl" data-lit-timeline>
+      <span class="tl-fallback" aria-hidden="true"></span>
+      <ol>
+        <li>
+          <div class="tl-markwrap"><span data-tl-marker>01</span></div>
+          <div data-tl-item>
+            <p class="period">2019</p>
+            <h3>Research assistant</h3>
+            <p class="body">Ran usability sessions and learned to write down what people did, not what they said.</p>
+          </div>
+        </li>
+        <li>
+          <div class="tl-markwrap"><span data-tl-marker>02</span></div>
+          <div data-tl-item>
+            <p class="period">2021</p>
+            <h3>Product designer</h3>
+            <p class="body">Designed logistics tools used on warehouse floors: big targets, offline states, no surprises.</p>
+          </div>
+        </li>
+        <li>
+          <div class="tl-markwrap"><span data-tl-marker>03</span></div>
+          <div data-tl-item>
+            <p class="period">2023</p>
+            <h3>Senior designer</h3>
+            <p class="body">Owned onboarding for a developer platform and cut the steps to first success from nine to four.</p>
+          </div>
+        </li>
+        <li>
+          <div class="tl-markwrap"><span data-tl-marker>04</span></div>
+          <div data-tl-item>
+            <p class="period">2025</p>
+            <h3>Design lead</h3>
+            <p class="body">Built the design system and the review rituals that let four squads ship one product.</p>
+          </div>
+        </li>
+        <li>
+          <div class="tl-markwrap"><span data-tl-marker>05</span></div>
+          <div data-tl-item>
+            <p class="period">2026</p>
+            <h3>Today</h3>
+            <p class="body">Writing down the motion patterns that survived production, one recipe at a time.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </main>
+  <footer>End of the timeline.</footer>
+  <script src="./bundle.js"></script>
+</body>
+</html>

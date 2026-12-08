@@ -1,0 +1,11 @@
+{
+  "title": "Hover-reveal cards",
+  "summary": "Three CSS-only card patterns: a gradient that sweeps in and fills a card, a service row that drops a fill and expands its details, and a media card whose image pushes in while the title nudges.",
+  "category": "hover",
+  "tags": ["hover", "cards", "accordion", "css", "a11y", "touch"],
+  "tech": ["CSS"],
+  "reducedMotion": "States change instantly with no movement; content is identical.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "easy",
+  "status": "stable"
+}

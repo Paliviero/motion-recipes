@@ -1,0 +1,11 @@
+{
+  "title": "Sticky stacking panels",
+  "summary": "Full-height product panels that stick and stack: each one rises over the last while the panel behind eases back and dims. A sticky tab bar tracks the active panel and jumps to any of them.",
+  "category": "scroll",
+  "tags": ["scroll", "sticky", "stacking", "tabs", "case-studies", "gsap"],
+  "tech": ["CSS position: sticky", "GSAP", "ScrollTrigger"],
+  "reducedMotion": "Panels still stack (that is scrolling, not animation), but covered panels do not scale or dim, tab changes are instant and jumps do not smooth-scroll.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "medium",
+  "status": "stable"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Letter-slide button",
+  "summary": "Pill buttons and nav links whose label rolls up letter by letter on hover, with an arrow that swaps through a circular window and a resting fill that fades to ink. Motion is pure CSS.",
+  "category": "hover",
+  "tags": ["hover", "button", "micro-interaction", "css", "a11y", "nav"],
+  "tech": ["CSS", "vanilla JS (markup only)"],
+  "reducedMotion": "States change instantly: the label, arrow and fill swap without movement.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "easy",
+  "status": "stable"
+}

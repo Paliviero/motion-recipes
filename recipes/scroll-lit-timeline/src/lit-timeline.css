@@ -1,0 +1,61 @@
+/* Scroll-lit timeline. Theme with the custom properties on .tl. */
+.tl {
+  --tl-a: #3a4da8;            /* gradient top */
+  --tl-b: #6a5acd;            /* gradient middle */
+  --tl-c: #a9b8f0;            /* gradient bottom */
+  --tl-track: rgb(255 255 255 / 0.14);
+  --tl-surface: #0a0f24;      /* marker fill, matches the section background */
+  --tl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+.tl-svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.tl-base { stroke: var(--tl-track); stroke-width: 1.5; }
+.tl-lit { stroke-width: 2.5; }
+.tl-head { fill: #fff; transition: opacity 300ms ease; }
+
+/* Stand-in axis until the curve is measured (and when scripts never run). */
+.tl-fallback {
+  position: absolute; top: 0; bottom: 0; left: 1.25rem; width: 1px;
+  background: linear-gradient(var(--tl-a), var(--tl-c));
+}
+.tl[data-tl-live] .tl-fallback { display: none; }
+
+/* Layout: number column on the left on phones; alternate sides from 768px. */
+.tl ol { position: relative; list-style: none; margin: 0; padding: 0; }
+.tl li {
+  display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 1.25rem;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+.tl-markwrap { display: flex; justify-content: center; grid-row: span 2; }
+[data-tl-marker] {
+  position: relative; z-index: 1; display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; margin-top: 0.25rem; border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.2); background: var(--tl-surface);
+  font: 600 0.8125rem/1 system-ui, sans-serif; color: rgb(255 255 255 / 0.6);
+}
+[data-tl-item] { grid-column-start: 2; }
+@media (min-width: 768px) {
+  .tl-fallback { left: 50%; }
+  .tl li { grid-template-columns: 1fr 4.5rem 1fr; column-gap: 0; }
+  .tl-markwrap { grid-column-start: 2; grid-row-start: 1; }
+  .tl li > [data-tl-item] { grid-row-start: 1; grid-column-start: 1; padding-right: 2.5rem; text-align: right; }
+  .tl li:nth-child(even) > [data-tl-item] { grid-column-start: 3; padding: 0 0 0 2.5rem; text-align: left; }
+}
+
+/* States. Not live = everything lit. Live = dim until the light arrives. */
+[data-tl-marker], [data-tl-item] {
+  transition: opacity 600ms var(--tl-ease), transform 700ms var(--tl-ease),
+    background-color 400ms ease, border-color 400ms ease, box-shadow 600ms ease, color 400ms ease;
+}
+.tl:not([data-tl-live]) [data-tl-marker],
+[data-tl-marker].is-on {
+  border-color: transparent; color: #fff;
+  background: linear-gradient(var(--tl-a), var(--tl-b) 50%, var(--tl-c));
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--tl-c) 14%, transparent), 0 0 28px color-mix(in srgb, var(--tl-c) 50%, transparent);
+}
+.tl[data-tl-live] [data-tl-item] { opacity: 0.28; transform: translateY(14px); }
+.tl[data-tl-live] [data-tl-item].is-on { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tl-marker], [data-tl-item], .tl-head { transition: none; }
+}

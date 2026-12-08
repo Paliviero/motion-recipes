@@ -1,0 +1,72 @@
+/* Hover-reveal cards. Pure CSS. Every hover state is mirrored for keyboard focus,
+   hover is gated to fine pointers, and reduced motion removes the movement. */
+:root {
+  --hc-grad: linear-gradient(135deg, #2b3a8c, #3a4da8 60%, #5a4fb0); /* every stop holds white text at AA */
+  --hc-fill: #efece6;
+  --hc-accent: #c8814a;
+  --hc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --hc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* 1. Fill card: the gradient slides in from the left and fills the card; copy turns white. */
+.fill-card { position: relative; isolation: isolate; overflow: hidden; }
+.fill-card__fill {
+  position: absolute; inset: 0; z-index: -1; background: var(--hc-grad);
+  transform: translateX(-102%); transition: transform 650ms var(--hc-ease);
+}
+.fill-card__text, .fill-card__muted { transition: color 450ms var(--hc-ease-out); }
+.fill-card__index { display: inline-block; transition: color 400ms ease, transform 420ms var(--hc-ease-out); }
+.fill-card:focus-within .fill-card__fill { transform: none; }
+.fill-card:focus-within .fill-card__text { color: #fff; }
+.fill-card:focus-within .fill-card__muted { color: rgb(255 255 255 / .85); }
+
+/* 2. Expanding row: a fill drops from the top edge, details open (grid 0fr -> 1fr), the photo settles. */
+.offer-row { position: relative; overflow: hidden; }
+.offer-row__fill {
+  position: absolute; inset: 0; background: var(--hc-fill); pointer-events: none;
+  transform: scaleY(0); transform-origin: 50% 0; transition: transform 650ms var(--hc-ease);
+}
+.offer-row__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 650ms var(--hc-ease); }
+.offer-row__more > * { overflow: hidden; min-height: 0; }
+.offer-row__media > * { transform: scale(1.12); transition: transform 1000ms var(--hc-ease-out); }
+.offer-row:focus-within .offer-row__fill { transform: scaleY(1); }
+.offer-row:focus-within .offer-row__more { grid-template-rows: 1fr; }
+.offer-row:focus-within .offer-row__media > * { transform: scale(1); }
+
+/* 3. Media card: the image pushes in slowly, the title nudges right, the frame lifts. */
+.media-card { display: block; text-decoration: none; color: inherit; }
+.media-card__frame { overflow: hidden; transition: box-shadow 600ms var(--hc-ease-out); }
+.media-card__media { transition: transform 900ms var(--hc-ease-out); }
+.media-card__title { display: inline-block; transition: transform 420ms var(--hc-ease-out), color 420ms ease; }
+.media-card__tag { opacity: 0; transform: translateY(6px); transition: opacity 300ms ease, transform 300ms ease; }
+.media-card:focus-visible .media-card__media { transform: scale(1.035); }
+.media-card:focus-visible .media-card__title { transform: translateX(.375rem); }
+.media-card:focus-visible .media-card__tag { opacity: 1; transform: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .fill-card:hover .fill-card__fill { transform: none; }
+  .fill-card:hover .fill-card__text { color: #fff; }
+  .fill-card:hover .fill-card__muted { color: rgb(255 255 255 / .85); }
+  .fill-card:hover .fill-card__index { transform: translateX(.25rem); }
+
+  .offer-row:hover .offer-row__fill { transform: scaleY(1); }
+  .offer-row:hover .offer-row__more { grid-template-rows: 1fr; }
+  .offer-row:hover .offer-row__media > * { transform: scale(1); }
+
+  .media-card:hover .media-card__media { transform: scale(1.035); }
+  .media-card:hover .media-card__title { transform: translateX(.375rem); }
+  .media-card:hover .media-card__frame { box-shadow: 0 28px 60px -28px rgb(15 18 34 / .35); }
+  .media-card:hover .media-card__tag { opacity: 1; transform: none; }
+}
+
+/* Touch screens cannot hover: show every row open. */
+@media (hover: none) {
+  .offer-row__more { grid-template-rows: 1fr; }
+  .offer-row__media > * { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill-card__fill, .fill-card__text, .fill-card__muted, .fill-card__index,
+  .offer-row__fill, .offer-row__more, .offer-row__media > *,
+  .media-card__frame, .media-card__media, .media-card__title, .media-card__tag { transition: none; }
+}

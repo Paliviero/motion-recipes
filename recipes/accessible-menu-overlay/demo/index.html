@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Accessible menu overlay — motion-recipes</title>
+  <link rel="stylesheet" href="./bundle.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background:#f6f4ef; color:#0f1222; }
+    .bar { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; padding:1rem 24px; background:rgb(246 244 239 / .9); backdrop-filter:blur(8px); }
+    .bar a { color:#3a4da8; font-size:.85rem; }
+    .open-btn, .close-btn { font:600 .8rem/1 system-ui; letter-spacing:.14em; text-transform:uppercase; border-radius:99px; padding:.85rem 1.2rem; cursor:pointer; min-height:44px; }
+    .open-btn { background:#0f1222; color:#fff; border:0; }
+    .close-btn { background:none; color:#fff; border:1px solid rgb(255 255 255 / .3); align-self:flex-end; }
+    .open-btn:focus-visible, .close-btn:focus-visible { outline:2px solid #e6a15a; outline-offset:3px; }
+    main { max-width:60rem; margin:0 auto; padding:14vh 24px 120vh; }
+    h1 { font-size:clamp(2.2rem,6vw,4rem); letter-spacing:-.03em; line-height:1.03; margin:0 0 1rem; }
+    main p { color:#5b6070; max-width:60ch; }
+    .small { font-size:.85rem; color:rgb(255 255 255 / .8); margin:0; }
+    .small b { display:block; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#fff; margin-bottom:.25rem; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a href="../../">← All recipes</a>
+    <button class="open-btn" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false">Menu</button>
+  </header>
+  <main>
+    <h1>A menu you can also use with a keyboard.</h1>
+    <p>Open the menu. Panels wipe in, labels rise letter by letter, rules draw. Then try the keyboard: focus lands on the first link, Tab wraps inside the menu, Escape closes it and focus returns to the Menu button. Scroll is locked behind it and the page underneath is inert.</p>
+    <p>Most animated menus fail at least three of those. This page is long so you can check the scroll lock.</p>
+  </main>
+  <div id="site-menu" class="mo" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div data-mo-left>
+      <button class="close-btn" type="button" data-menu-close>Close</button>
+      <nav aria-label="Main">
+        <ul class="mo-list">
+          <li><span data-mo-rule></span><a data-mo-link href="#home"><span class="mo-index">01</span><span class="mo-label-wrap"><span data-mo-label>Home</span></span><span class="mo-arrow" aria-hidden="true">↗</span></a></li>
+          <li><span data-mo-rule></span><a data-mo-link href="#work" aria-current="page"><span class="mo-index">02</span><span class="mo-label-wrap"><span data-mo-label>Work</span></span><span class="mo-arrow" aria-hidden="true">↗</span></a></li>
+          <li><span data-mo-rule></span><a data-mo-link href="#about"><span class="mo-index">03</span><span class="mo-label-wrap"><span data-mo-label>About</span></span><span class="mo-arrow" aria-hidden="true">↗</span></a></li>
+          <li><span data-mo-rule></span><a data-mo-link href="#services"><span class="mo-index">04</span><span class="mo-label-wrap"><span data-mo-label>Services</span></span><span class="mo-arrow" aria-hidden="true">↗</span></a></li>
+          <li><span data-mo-rule></span><a data-mo-link href="#contact"><span class="mo-index">05</span><span class="mo-label-wrap"><span data-mo-label>Contact</span></span><span class="mo-arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <p class="small" data-mo-fade>Available for remote work</p>
+    </div>
+    <div data-mo-right>
+      <p class="small" data-mo-fade><b>Say hello</b>hello@example.com</p>
+      <p class="small" data-mo-fade><b>Based in</b>Lagos · working worldwide</p>
+    </div>
+  </div>
+  <script src="./bundle.js"></script>
+</body>
+</html>

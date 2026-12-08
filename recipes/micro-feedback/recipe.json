@@ -1,0 +1,11 @@
+{
+  "title": "Micro-feedback",
+  "summary": "Four small CSS animations for forms and status: a breathing availability light, field errors that drop into place, steps that slide in from the direction you came, and a success tick that draws itself.",
+  "category": "feedback",
+  "tags": ["forms", "micro-interaction", "status", "svg", "css", "a11y"],
+  "tech": ["CSS", "SVG"],
+  "reducedMotion": "The status light is still and the tick is shown drawn. Errors appear without movement; step changes use a 200ms fade so the change is still noticeable.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "easy",
+  "status": "stable"
+}

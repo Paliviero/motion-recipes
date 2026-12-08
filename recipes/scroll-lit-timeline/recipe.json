@@ -1,0 +1,11 @@
+{
+  "title": "Scroll-lit timeline",
+  "summary": "A career or roadmap timeline where a winding line is drawn down through every milestone as you scroll. A light travels at its head and switches each milestone on when it arrives.",
+  "category": "scroll",
+  "tags": ["scroll", "timeline", "svg", "stroke-dashoffset", "gsap", "scrolltrigger", "vanilla"],
+  "tech": ["GSAP", "ScrollTrigger", "SVG", "vanilla JS"],
+  "reducedMotion": "The whole line is drawn and every milestone is lit at once; nothing is tied to scroll.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "medium",
+  "status": "stable"
+}

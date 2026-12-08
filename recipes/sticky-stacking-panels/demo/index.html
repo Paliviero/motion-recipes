@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sticky stacking panels — motion-recipes</title>
+  <link rel="stylesheet" href="./bundle.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background:#0a0f24; color:#f4f6ff; }
+    .back { position:fixed; bottom:14px; left:14px; z-index:30; font-size:.8rem; background:#fff; color:#3a4da8; border-radius:99px; padding:.35rem .8rem; text-decoration:none; }
+    header { padding:20vh 24px 4vh; max-width:72rem; margin:0 auto; }
+    h1 { font-size:clamp(2.6rem,7vw,5.5rem); letter-spacing:-.045em; line-height:.95; margin:0 0 1rem; }
+    header p { color:#a3acd0; max-width:38rem; }
+    .sp { padding:0 24px; max-width:76rem; margin:0 auto; }
+    .sp-bar { background:rgb(10 15 36 / .9); margin:0 -24px; padding:0 24px; }
+    .panel { display:grid; grid-template-columns:1fr; gap:2rem; align-content:center; padding:clamp(1.25rem,4vw,3rem);
+      border-radius:24px; background:#10173a; border:1px solid #222a4d; }
+    @media (min-width:1024px) { .panel { grid-template-columns:5fr 7fr; align-items:center; } }
+    .meta { font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:#a9b8f0; margin:0; }
+    .panel h3 { font-size:clamp(2.2rem,5vw,4.5rem); letter-spacing:-.045em; line-height:.92; margin:.8rem 0 1rem; }
+    .panel p { color:#c9cfea; max-width:30rem; }
+    .panel a { color:#fff; }
+    .shot { aspect-ratio:16/9; border-radius:16px; border:1px solid rgb(255 255 255 / .1); }
+    .after { padding:20vh 24px 40vh; text-align:center; color:#a3acd0; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← All recipes</a>
+  <header>
+    <h1>Products, one at a time.</h1>
+    <p>Scroll. Each panel sticks and the next rises over it, while the one behind eases back. The tab bar follows along; click a tab to jump. The stacking is pure CSS, so it still works without JavaScript.</p>
+  </header>
+  <section class="sp" data-stack-panels aria-label="Featured products">
+    <div class="sp-bar">
+      <nav class="sp-tabs" aria-label="Featured products">
+          <button type="button" data-stack-tab><span aria-hidden="true" style="opacity:.6;margin-right:.4rem">01</span>Release Gate</button>
+          <button type="button" data-stack-tab><span aria-hidden="true" style="opacity:.6;margin-right:.4rem">02</span>Flagship</button>
+          <button type="button" data-stack-tab><span aria-hidden="true" style="opacity:.6;margin-right:.4rem">03</span>Streamline</button>
+          <button type="button" data-stack-tab><span aria-hidden="true" style="opacity:.6;margin-right:.4rem">04</span>Kindred</button>
+      </nav>
+      <span class="sp-progress" aria-hidden="true"><span data-stack-progress></span></span>
+    </div>
+    <div data-stack-track>
+      <article data-stage class="panel" aria-labelledby="p0">
+        <div class="copy">
+          <p class="meta">01 / 04 · Developer tools</p>
+          <h3 id="p0">Release Gate</h3>
+          <p>Decides whether a build is ready to ship by checking its documentation against a quality threshold.</p>
+          <a href="#">View case study</a>
+        </div>
+        <div class="shot" style="background:linear-gradient(135deg,#3a4da8,#0a0f24)" role="img" aria-label="Release Gate product screenshot placeholder"></div>
+      </article>
+      <article data-stage class="panel" aria-labelledby="p1">
+        <div class="copy">
+          <p class="meta">02 / 04 · Feature management</p>
+          <h3 id="p1">Flagship</h3>
+          <p>Roll features out by percentage, segment or region, and roll them back in one click.</p>
+          <a href="#">View case study</a>
+        </div>
+        <div class="shot" style="background:linear-gradient(135deg,#2e7d6b,#0a0f24)" role="img" aria-label="Flagship product screenshot placeholder"></div>
+      </article>
+      <article data-stage class="panel" aria-labelledby="p2">
+        <div class="copy">
+          <p class="meta">03 / 04 · Data streaming</p>
+          <h3 id="p2">Streamline</h3>
+          <p>See every event pipeline on one screen, with the slow stage highlighted.</p>
+          <a href="#">View case study</a>
+        </div>
+        <div class="shot" style="background:linear-gradient(135deg,#c8814a,#0a0f24)" role="img" aria-label="Streamline product screenshot placeholder"></div>
+      </article>
+      <article data-stage class="panel" aria-labelledby="p3">
+        <div class="copy">
+          <p class="meta">04 / 04 · Consumer app</p>
+          <h3 id="p3">Kindred</h3>
+          <p>A matching app that explains why it suggested each person.</p>
+          <a href="#">View case study</a>
+        </div>
+        <div class="shot" style="background:linear-gradient(135deg,#6a5acd,#0a0f24)" role="img" aria-label="Kindred product screenshot placeholder"></div>
+      </article>
+    </div>
+  </section>
+  <div class="after">The section releases on its own. Nothing was pinned.</div>
+  <script src="./bundle.js"></script>
+</body>
+</html>

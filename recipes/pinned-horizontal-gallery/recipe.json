@@ -1,0 +1,11 @@
+{
+  "title": "Pinned horizontal gallery",
+  "summary": "A section that pins while a row of project cards travels sideways with the scroll. Each card straightens and fades in by its position on screen. Stacks with slide-ins on phones; keyboard focus keeps cards visible.",
+  "category": "scroll",
+  "tags": ["scroll", "horizontal", "pin", "gallery", "gsap", "matchMedia", "a11y"],
+  "tech": ["GSAP", "ScrollTrigger", "vanilla JS"],
+  "reducedMotion": "No pinning and no movement: the cards are a static grid.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "medium",
+  "status": "stable"
+}

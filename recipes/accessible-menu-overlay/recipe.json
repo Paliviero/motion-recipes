@@ -1,0 +1,11 @@
+{
+  "title": "Accessible menu overlay",
+  "summary": "A full-screen menu with clip-path panel wipes and letter-by-letter link labels that is also fully accessible: real buttons, Escape to close, a focus trap, focus return, inert page behind and a scroll lock that does not jump.",
+  "category": "navigation",
+  "tags": ["menu", "navigation", "overlay", "focus-trap", "inert", "gsap", "splittext", "a11y"],
+  "tech": ["GSAP", "SplitText", "vanilla JS"],
+  "reducedMotion": "The menu fades in and out over 200ms; no wipes, no letter motion. All keyboard behaviour is unchanged.",
+  "license": "MIT (code) · CC BY 4.0 (prompt)",
+  "difficulty": "advanced",
+  "status": "stable"
+}

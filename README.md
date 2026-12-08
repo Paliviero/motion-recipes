@@ -17,6 +17,14 @@ AI coding tools can produce animation quickly, but the first result is usually a
 
 The prompts are written the way a senior designer would brief an engineer: exact easings, distances and failure modes, not "make it feel smooth".
 
+### How the prompts were made
+
+Each recipe started as working code in a production site (most of it from [Paul Stephen's portfolio](https://github.com/Paliviero)). The prompt was then written *from* that code: every value in it (easing curves, durations, distances, breakpoints, ARIA attributes) is read off the tested implementation, and the "Why this prompt works" notes name the failure each line prevents. So the prompt is a precise specification of code that is known to work, and `src/` is the reference answer to check an AI tool's output against.
+
+### What is not here, and why
+
+Some effects on the portfolio reproduce other studios' work closely (a hero split and a segmented image reveal measured from one site, an opening sequence and portrait "breathing" from another) or wrap a third-party library. Those stay out. Every recipe here is original code; where a pattern was inspired by another site, its README says so under **Credits**.
+
 ## Recipes
 
 | Recipe | What it does | Tech | Level |
@@ -27,6 +35,13 @@ The prompts are written the way a senior designer would brief an engineer: exact
 | [No-flash intro gate](recipes/no-flash-intro-gate) | Decide before first paint whether an intro plays; survives SSR and always lets the visitor out | inline JS, WAAPI | medium |
 | [Glass lens headline](recipes/glass-lens-headline) | A liquid-glass lens bends and colour-splits headline letters through an SVG filter (experimental) | GSAP, SVG | advanced |
 | [Text reveal engine](recipes/text-reveal-engine) | Letter, word and line reveals with 8 effects; screen-reader-safe splitting, layout-measured lines, zero dependencies | Web Animations API | medium |
+| [Scroll-lit timeline](recipes/scroll-lit-timeline) | A winding line draws down through every milestone as you scroll; a travelling light switches each one on | GSAP, SVG | medium |
+| [Sticky stacking panels](recipes/sticky-stacking-panels) | Full-height panels stick and stack, covered ones ease back; a sticky tab bar tracks and jumps | CSS sticky, GSAP | medium |
+| [Pinned horizontal gallery](recipes/pinned-horizontal-gallery) | Section pins while cards travel sideways, each straightening by its screen position; keyboard-safe | GSAP | medium |
+| [Letter-slide button](recipes/letter-slide-button) | Labels roll up letter by letter, arrow swaps through a circular window; pure CSS, no stuck hover on touch | CSS | easy |
+| [Hover-reveal cards](recipes/hover-reveal-cards) | Gradient fill card, expanding service row (grid 0fr→1fr), media card push-in; focus and touch handled | CSS | easy |
+| [Accessible menu overlay](recipes/accessible-menu-overlay) | Clip-path panel wipes and masked letter labels, with focus trap, Escape, inert page and scroll lock | GSAP, SplitText | advanced |
+| [Micro-feedback](recipes/micro-feedback) | Breathing status light, errors that drop in, direction-aware form steps, a tick that draws itself | CSS, SVG | easy |
 
 Shared values live in [`tokens/`](tokens): `motion.json` for tools, `motion.css` for stylesheets.
 

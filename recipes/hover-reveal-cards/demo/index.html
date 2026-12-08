@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hover-reveal cards — motion-recipes</title>
+  <link rel="stylesheet" href="./bundle.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background:#f6f4ef; color:#0f1222; }
+    .back { position:fixed; top:14px; left:14px; z-index:5; font-size:.8rem; background:#fff; border:1px solid #d9d6cc; border-radius:99px; padding:.35rem .8rem; text-decoration:none; color:#3a4da8; }
+    main { max-width:72rem; margin:0 auto; padding:16vh 24px 20vh; }
+    h1 { font-size:clamp(2.2rem,6vw,4rem); letter-spacing:-.03em; line-height:1.03; margin:0 0 1rem; }
+    .lead { color:#5b6070; max-width:60ch; }
+    h2 { font-size:1.6rem; letter-spacing:-.02em; margin:5rem 0 1.5rem; }
+    .meta { font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:#5b6070; }
+    ol, ul { list-style:none; margin:0; padding:0; }
+    .fills { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1px; background:#d9d6cc; border:1px solid #d9d6cc; }
+    .fill-card { background:#fff; padding:1.75rem; min-height:15rem; }
+    .fill-card h3 { font-size:1.35rem; letter-spacing:-.02em; margin:1.2rem 0 .4rem; }
+    .fill-card p { margin:0; color:#5b6070; font-size:.95rem; }
+    .fill-card a { color:inherit; text-decoration:none; }
+    .fill-card a::after { content:""; position:absolute; inset:0; }
+    .rows { border-bottom:1px solid #d9d6cc; }
+    .offer-row { border-top:1px solid #d9d6cc; }
+    .offer-row__inner { position:relative; padding:1.75rem 0; }
+    .offer-row__head { display:grid; grid-template-columns:4rem 1fr auto; align-items:center; gap:1rem; }
+    .offer-row h3 { margin:0; font-size:clamp(1.5rem,3vw,2.4rem); letter-spacing:-.03em; }
+    .offer-row h3 a { color:inherit; text-decoration:none; }
+    .offer-row h3 a:focus-visible { text-decoration:underline; text-underline-offset:6px; outline:none; }
+    .offer-row__body { display:flex; flex-wrap:wrap; gap:2rem; align-items:end; padding:1.75rem 0 0 5rem; }
+    .offer-row__media { width:min(22rem,100%); aspect-ratio:4/3; border-radius:14px; overflow:hidden; }
+    .offer-row__media > div { width:100%; height:100%; }
+    .offer-row__body p { max-width:32rem; color:#5b6070; margin:0; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(18rem,1fr)); gap:24px; }
+    .media-card__frame { position:relative; aspect-ratio:4/3; border-radius:18px; }
+    .media-card__media { width:100%; height:100%; }
+    .media-card__tag { position:absolute; right:1rem; bottom:1rem; background:rgb(255 255 255 / .92); border-radius:99px; padding:.35rem .85rem; font-size:.8rem; }
+    .media-card h3 { margin:1rem 0 0; font-size:1.4rem; letter-spacing:-.02em; }
+    .g1 { background:linear-gradient(135deg,#3a4da8,#a9b8f0); } .g2 { background:linear-gradient(135deg,#c8814a,#f2d3a7); }
+    .g3 { background:linear-gradient(135deg,#0f1222,#6a5acd); } .g4 { background:linear-gradient(135deg,#2e7d6b,#b6e3d4); }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← All recipes</a>
+  <main>
+    <h1>Hover states that earn their place.</h1>
+    <p class="lead">Three card patterns. Hover with a mouse or press Tab: keyboard focus shows the same state. On a touch screen the service rows are simply open.</p>
+
+    <h2>1 · Fill card</h2>
+    <ol class="fills">
+      <li class="fill-card"><span class="fill-card__fill" aria-hidden="true"></span><span class="fill-card__index fill-card__muted meta">01</span><h3 class="fill-card__text"><a href="#">Systems before screens</a></h3><p class="fill-card__muted">I map the whole flow before I draw a single frame.</p></li>
+      <li class="fill-card"><span class="fill-card__fill" aria-hidden="true"></span><span class="fill-card__index fill-card__muted meta">02</span><h3 class="fill-card__text"><a href="#">Shipped, not pitched</a></h3><p class="fill-card__muted">Specs engineers can build from on the first read.</p></li>
+      <li class="fill-card"><span class="fill-card__fill" aria-hidden="true"></span><span class="fill-card__index fill-card__muted meta">03</span><h3 class="fill-card__text"><a href="#">Measured outcomes</a></h3><p class="fill-card__muted">Every project has a number it is trying to move.</p></li>
+    </ol>
+
+    <h2>2 · Expanding row</h2>
+    <ul class="rows">
+      <li class="offer-row"><span class="offer-row__fill" aria-hidden="true"></span><div class="offer-row__inner">
+        <div class="offer-row__head"><span class="meta">01</span><h3><a href="#">Product design</a></h3><span class="meta">Web · Mobile</span></div>
+        <div class="offer-row__more"><div><div class="offer-row__body"><figure class="offer-row__media" style="margin:0"><div class="g1"></div></figure><p>End-to-end flows, from the first sketch to the final spec, tested with the people who will use them.</p></div></div></div>
+      </div></li>
+      <li class="offer-row"><span class="offer-row__fill" aria-hidden="true"></span><div class="offer-row__inner">
+        <div class="offer-row__head"><span class="meta">02</span><h3><a href="#">Design systems</a></h3><span class="meta">Tokens · Components</span></div>
+        <div class="offer-row__more"><div><div class="offer-row__body"><figure class="offer-row__media" style="margin:0"><div class="g2"></div></figure><p>One source of truth for colour, type and components, documented so teams actually use it.</p></div></div></div>
+      </div></li>
+      <li class="offer-row"><span class="offer-row__fill" aria-hidden="true"></span><div class="offer-row__inner">
+        <div class="offer-row__head"><span class="meta">03</span><h3><a href="#">Motion</a></h3><span class="meta">Prompts · Code</span></div>
+        <div class="offer-row__more"><div><div class="offer-row__body"><figure class="offer-row__media" style="margin:0"><div class="g3"></div></figure><p>Animation that explains the interface and respects reduced-motion settings.</p></div></div></div>
+      </div></li>
+    </ul>
+
+    <h2>3 · Media card</h2>
+    <div class="cards">
+      <a class="media-card" href="#"><div class="media-card__frame"><div class="media-card__media g1"></div><span class="media-card__tag" aria-hidden="true">View project ↗</span></div><h3 class="media-card__title">Release dashboard</h3><p class="meta">SaaS · 2026</p></a>
+      <a class="media-card" href="#"><div class="media-card__frame"><div class="media-card__media g4"></div><span class="media-card__tag" aria-hidden="true">View project ↗</span></div><h3 class="media-card__title">Feature flags</h3><p class="meta">Developer tools · 2025</p></a>
+      <a class="media-card" href="#"><div class="media-card__frame"><div class="media-card__media g2"></div><span class="media-card__tag" aria-hidden="true">View project ↗</span></div><h3 class="media-card__title">Booking app</h3><p class="meta">Mobile · 2024</p></a>
+    </div>
+  </main>
+  <script src="./bundle.js"></script>
+</body>
+</html>

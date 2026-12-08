@@ -1,0 +1,47 @@
+/* Sticky stacking panels. The stacking is pure CSS; the script adds tabs and .is-past. */
+.sp {
+  --sp-bar-h: 72px;
+  --sp-gap: 12px;
+  --sp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sp-grad: linear-gradient(90deg, #3a4da8, #a9b8f0);
+}
+.sp-bar {
+  position: sticky; top: 0; z-index: 20; height: var(--sp-bar-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  backdrop-filter: blur(8px);
+}
+.sp-tabs { display: flex; gap: .25rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.sp-tabs::-webkit-scrollbar { display: none; }
+[data-stack-tab] {
+  position: relative; isolation: isolate; flex: none; min-height: 44px; padding: 0 1rem;
+  border: 0; border-radius: 999px; background: none; color: inherit; opacity: .55; cursor: pointer;
+  font: 600 .8125rem/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+  transition: opacity 300ms ease, color 300ms ease;
+}
+[data-stack-tab]::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--sp-grad); opacity: 0; transition: opacity 300ms ease;
+}
+[data-stack-tab][aria-current] { opacity: 1; color: #fff; }
+[data-stack-tab][aria-current]::before { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { [data-stack-tab]:hover { opacity: 1; } }
+
+.sp-progress { flex: none; width: 14rem; height: 3px; border-radius: 99px; overflow: hidden; background: rgb(255 255 255 / .12); }
+[data-stack-progress] { display: block; height: 100%; background: var(--sp-grad); transform: scaleX(0); transform-origin: 0 50%; }
+@media (max-width: 767px) { .sp-progress { display: none; } }
+
+/* The stack: every panel sticks at the same top, so each rises over the last. */
+[data-stage] {
+  position: sticky; top: calc(var(--sp-bar-h) + var(--sp-gap));
+  height: calc(100svh - var(--sp-bar-h) - 2 * var(--sp-gap)); min-height: 30rem;
+  overflow: hidden; transform-origin: 50% 0;
+  transition: transform 800ms var(--sp-ease), filter 800ms var(--sp-ease);
+}
+/* A covered panel eases back and dims. */
+[data-stage].is-past { transform: scale(0.94); filter: brightness(0.5); }
+/* Room for the last panel to rest before the section scrolls on. */
+[data-stack-track]::after { content: ""; display: block; height: 25svh; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-stage], [data-stack-tab], [data-stack-tab]::before { transition: none; }
+}
