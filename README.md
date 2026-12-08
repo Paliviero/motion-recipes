@@ -9,7 +9,7 @@
 
 Copy the prompt, or take the code. Nothing is hidden if JavaScript fails, and nothing moves for people who ask the OS for less motion.
 
-**Gallery:** _add your GitHub Pages URL here after the first deploy_
+**Gallery:** https://paliviero.github.io/motion-recipes/
 
 ## Why this exists
 
